@@ -5,11 +5,15 @@
 **Duplicado:** respaldo inmutable creado por el propietario; prueba vence **2026-12-21**. No desarrollar ni activar Developer Mode allí.
 **Referencia visual:** `protea_vivo/v4.1/` azul; el esquema EAI fue retirado en CHANGE-019.
 
+## Plan maestro para Work
+
+**Documento vigente:** [PLAN_MAESTRO_WORK_v1.4.md](PLAN_MAESTRO_WORK_v1.4.md), 28 objetivos. Es la orden operativa que sustituye las versiones 1.0–1.3 generadas en la conversación. No activar Developer Mode sin aprobación.
+
 ## Regla de arquitectura
 
 `NGRR/whycollapse/ProteaSquarespace/` es la **fuente de verdad de los cambios propios**: CSS, JS, assets con derechos verificados, manifiestos, versiones, pruebas, documentación e historial de mantenimiento. **Squarespace conserva la propiedad operativa del contenido CMS**: artículos de blog, formularios y sus respuestas, páginas editoriales y configuración del panel.
 
-No duplicar artículos ni interceptar envíos del Form Block desde JS personalizado. No copiar el CMS de Squarespace como si estuviera versionado por Git. No hacer push directo desde `main` hacia un repositorio Squarespace que publique en el Core.
+**Implementar y configurar el Blog y el Form Block desde Squarespace**: la protección CMS significa que las actualizaciones del código propio no modifican la publicación de artículos, los envíos, las notificaciones ni el almacenamiento nativo. Se comprueba después de cada release. No duplicar artículos ni interceptar envíos del Form Block desde JS personalizado. No copiar el CMS de Squarespace como si estuviera versionado por Git. No hacer push directo desde `main` hacia un repositorio Squarespace que publique en el Core.
 
 ## Estructura propuesta
 

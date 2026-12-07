@@ -1,5 +1,13 @@
 # Contratos de integración: no interferir con la administración de Squarespace
 
+## Qué significa proteger los componentes CMS
+
+**Se implementan y administran desde Squarespace**, no desde GitHub. Si existe una colección Blog se reutiliza; si no, se crea desde Squarespace. El Form Block se crea/configura desde el editor, incluyendo campos, almacenamiento, correo de notificación y confirmación real.
+
+**El código de `ProteaSquarespace/` solo adapta la presentación**: tarjetas, retícula, tipografía, botones y, si corresponde, componentes auxiliares separados. Su actualización no debe interceptar el envío del formulario ni sustituir las funciones de publicación, edición o registro. Es un **contrato verificable con pruebas**, no una garantía de que futuras actualizaciones de Squarespace nunca generarán incompatibilidades.
+
+**Pruebas tras cada release:** edición y visualización de un artículo, actualización de Actualidad, validación y envío de formulario autorizado con aviso y registro efectivo. Si una prueba falla, detener despliegue o revertir el componente propio sin borrar datos CMS.
+
 ## Fronteras de propiedad
 
 | Capa | Dueño operativo | Permitido | Prohibido por defecto |
