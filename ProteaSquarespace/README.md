@@ -9,6 +9,12 @@
 
 **Documento vigente:** [PLAN_MAESTRO_WORK_v1.4.md](PLAN_MAESTRO_WORK_v1.4.md), 28 objetivos. Es la orden operativa que sustituye las versiones 1.0–1.3 generadas en la conversación. No activar Developer Mode sin aprobación.
 
+## Supervisión independiente de Work
+
+- [Protocolo de auditoría y gates](docs/AUDITORIA_WORK.md)
+- [Bitácora de checkpoints y evidencias](docs/WORK_ESTADO.md)
+- Verificación de GitHub diaria a las 09:00 (Chile), de solo lectura; no sustituye inspección del panel privado Squarespace.
+
 ## Regla de arquitectura
 
 `NGRR/whycollapse/ProteaSquarespace/` es la **fuente de verdad de los cambios propios**: CSS, JS, assets con derechos verificados, manifiestos, versiones, pruebas, documentación e historial de mantenimiento. **Squarespace conserva la propiedad operativa del contenido CMS**: artículos de blog, formularios y sus respuestas, páginas editoriales y configuración del panel.
