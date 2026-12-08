@@ -21,3 +21,7 @@
 Usar estados `PENDIENTE`, `EN CURSO`, `BLOQUEADO`, `REVIEW`, `VALIDADO`, `APPROVED`. La auditoría externa no marca `APPROVED` por Work; requiere decisión del propietario.
 
 **Próxima revisión obligatoria:** objetivos 01–05 y evaluación de ruta sin Developer Mode, antes de alteraciones significativas del Core. No incluir secretos ni datos personales en este archivo.
+
+## Revisión del original y ensayo parcial
+
+Fase 1 EN CURSO. Inventario de índices ampliado y recursos de Libro conservados. Fase 2 EN CURSO. Ensayo de extracción y hash satisfactorio para 42 archivos. Persisten 24 fallos de adquisición y no se ha restaurado la página completa. Fase 3 pendiente por la puerta de respaldo. Fase 4 pendiente de comprobar ajustes en editor. Véanse [registro de extracción](EXTRACCIONES_CORE_20261207.md) y [auditoría](01_AUDITORIA_CORE.md).
