@@ -46,7 +46,7 @@ ProteaSquarespace/
     assets/          hero/, protea-viva/, medios de interfaz aprobados y manifiesto
   integrations/      adaptador de Brine y contrato de montaje de la página
   releases/<versión>/  artefactos inmutables para una activación manual autorizada
-  tests/             verificación de integridad local
+  tests/             integridad local, sintaxis JavaScript y pruebas negativas
 ```
 
 1. **CSS.** Cada regla de página se ancla a un ámbito propio, propuesto como `[data-protea-page]` o sus puntos de montaje en secciones Index. Declarar tokens dentro de ese ámbito. Mantener la cascada en el orden indicado en el árbol y probarla junto al CSS existente. Los títulos, textos, imágenes y botones editoriales se conservan en bloques clásicos editables.
@@ -60,14 +60,18 @@ La propuesta de estructura y los contratos quedan listos para revisión. Los mó
 
 ```sh
 python3 ProteaSquarespace/tests/verificar_integridad.py
+python3 -B ProteaSquarespace/tests/verificar_sintaxis_js.py
+python3 -B -m unittest discover -s ProteaSquarespace/tests -v
+
 # Con acceso a los originales de Work, en almacenamiento autorizado
 python3 ProteaSquarespace/tests/verificar_integridad.py --xml /ruta/al/original.xml --zip-adjuntos /ruta/al/original.zip
 ```
 
-- **Pasó** con Git y Python 3.12 disponibles en Codex. El script requiere Python 3.11 o posterior y se ejecuta sin instalar paquetes ni solicitar recursos de red. Comprueba árboles protegidos frente al commit base, IDs, anclas, referencias locales de la home y CSS, las ocho capas y cuatro texturas, el CSS archivado, los JSON y la correspondencia de los CSV. Los árboles de V4.1 y V4.2 en la base son `b870e51bea1d9a52e0e940ea5aa33776b5018b12` y `d8ededda2369ba0535d3ac644cdfac8fb3baaf0e`, respectivamente.
-- **Pasó** `node --check` con Node 24 para los cinco scripts locales cargados y los dos scripts inline. También se comprobó que el verificador retorna código 1 ante huellas erróneas de XML/ZIP y detecta una huella interna incorrecta en un ZIP sintético. La ejecución con los artefactos reales queda pendiente.
+- **Integridad.** El verificador requiere Git y Python 3.11 o posterior. Comprueba árboles protegidos frente al commit auditado, IDs, anclas, referencias locales de la home y CSS, las ocho capas y cuatro texturas, el CSS archivado, los JSON y la correspondencia de los CSV. Los árboles de V4.1 y V4.2 en la base son `b870e51bea1d9a52e0e940ea5aa33776b5018b12` y `d8ededda2369ba0535d3ac644cdfac8fb3baaf0e`, respectivamente.
+- **Sintaxis JavaScript.** Se usa `node --check` con Node.js 24 en los archivos locales `.js`, `.mjs` y `.cjs` y en los scripts inline de V4.1, V4.2 y `ProteaSquarespace/`. La comprobación actual cubre 18 archivos y cuatro bloques inline. Los scripts externos quedan fuera del análisis.
+- **Pruebas negativas.** Tres casos sintéticos comprueban el código de salida 1 ante huellas XML/ZIP erróneas, la detección de un adjunto alterado con el mismo tamaño y el rechazo de cambios en los originales mediante un repositorio temporal. La verificación de los respaldos XML y ZIP reales se mantiene como comprobación local opcional.
+- **GitHub Actions.** Una comprobación de solo lectura se ejecuta al abrir, reabrir o actualizar PR que afecten a `ProteaSquarespace/`, a cualquiera de los dos árboles protegidos o al workflow. Compara primero las versiones originales con la base del PR. Luego ejecuta los tres comandos anteriores con Python 3.12 y Node.js 24. El resultado aparece en **Checks** del PR y el detalle por control figura en el resumen de la ejecución. Las pruebas usan la biblioteca estándar y archivos sintéticos. [Workflow](../../.github/workflows/protea-squarespace-integridad.yml)
 - **Próximas pruebas independientes del CMS.** Con el primer montaje local, automatizar cambio de ancho, anclas, teclado, visibilidad y movimiento reducido, fallo de imagen y dos ciclos de montar/desmontar. Verificar un canvas por motor y ausencia de actividad residual tras desmontar. Luego, con acceso autorizado al Core, comparar 390/768/960/1024/1440/1920 px, Ajax directo y de retorno, edición, consola/red, contraste, foco y persistencia de Blog y Form Block.
-- **Archivos incorporados.** `ProteaSquarespace/docs/INFORME_AUDITORIA_TECNICA.md` registra la evidencia y la decisión provisional. `ProteaSquarespace/tests/verificar_integridad.py` proporciona el control reproducible. El PR registra la revisión exacta que contiene ambos archivos. No se agregó un workflow de CI ni se instaló software.
 
 ## Pendientes por objetivo
 
