@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Pruebas del sistema visual Protea</title>
+</head>
+<body data-resultado="pendiente">
+  <pre id="resultado">El navegador todavía no ha terminado las comprobaciones.</pre>
+  <script>
+    const widths = [320, 390, 639, 640, 768, 959, 960, 1024, 1440, 1920];
+    const checks = [];
+
+    function assert(condition, message) {
+      if (!condition) throw new Error(message);
+    }
+
+    async function openShell(width, height = 850) {
+      const frame = document.createElement('iframe');
+      frame.width = width;
+      frame.height = height;
+      frame.style.border = '0';
+      const ready = new Promise(resolve => frame.addEventListener('load', resolve, {once: true}));
+      frame.src = '../src/index.html';
+      document.body.append(frame);
+      await ready;
+      return frame;
+    }
+
+    function checkLayout(frame, width) {
+      const doc = frame.contentDocument;
+      const style = frame.contentWindow.getComputedStyle;
+      const shell = doc.querySelector('[data-protea-page]');
+      const rail = doc.querySelector('.protea-rail');
+      const header = doc.querySelector('.protea-mobile-header');
+      const bodyGrid = doc.querySelector('.protea-section-grid');
+      const cards = doc.querySelector('.protea-cards');
+      const panel = bodyGrid.querySelector('.protea-panel');
+      const art = doc.querySelector('.protea-hero-art');
+      const desktop = width >= 960;
+      const columns = style(bodyGrid).gridTemplateColumns.split(' ');
+      const measure = n => n.getBoundingClientRect().width;
+      const railWidth = measure(rail);
+
+      assert(doc.documentElement.scrollWidth <= frame.width, 'desbordamiento del documento');
+      assert(measure(shell) === width, 'ancho incorrecto del shell');
+      assert(columns.length === (desktop ? 5 : 1), 'retícula de lectura incorrecta');
+      assert(railWidth === (desktop ? 132 : 0), 'ancho o visibilidad incorrecta del rail');
+      assert((measure(header) > 0) !== desktop, 'visibilidad incorrecta de la cabecera móvil');
+      assert(style(cards).gridTemplateColumns.split(' ').length === (width >= 640 ? 2 : 1),
+        'salto de columnas incorrecto en 640 px');
+      const contentWidth = columns.reduce((sum, column) => sum + parseFloat(column), 0);
+      assert(Math.abs(contentWidth - (desktop ? Math.min(1440, width - 132 - 80) : width - 48)) < 1,
+        'ancho de lectura o gutters incorrectos');
+      assert(Math.abs(measure(panel) - contentWidth * (desktop ? .8 : 1)) < 1, 'ancho incorrecto del panel');
+      assert(style(art).backgroundImage.includes(width >= 640 ? 'hero-escritorio.webp' : 'hero-movil.webp'),
+        'fotograma incorrecto para el ancho');
+      assert(style(doc.querySelector('.protea-hero-title')).fontFamily.startsWith('Montserrat'),
+        'la tipografía de títulos no viene de los tokens');
+      return railWidth;
+    }
+
+    function checkAnchors(doc) {
+      const ids = [...doc.querySelectorAll('[id]')].map(node => node.id);
+      assert(new Set(ids).size === ids.length, 'IDs repetidos');
+      const links = [...doc.querySelectorAll('[data-protea-page] a[href^="#"]')];
+      assert(links.every(link => doc.getElementById(link.hash.slice(1))), 'ancla local sin destino');
+      const railLinks = doc.querySelectorAll('.protea-rail a');
+      const mobileLinks = [...doc.querySelectorAll('.protea-menu-list a')];
+      assert(railLinks.length === 7 && mobileLinks.length === 7, 'faltan destinos de navegación');
+      assert(mobileLinks.every((link, index) => link.hash === railLinks[index].hash),
+        'los menús enlazan a destinos distintos');
+      const menu = doc.querySelector('.protea-menu');
+      menu.querySelector('summary').click();
+      assert(menu.open, 'el menú móvil no abre');
+      menu.querySelector('summary').click();
+      assert(!menu.open, 'el menú móvil no cierra');
+      assert(doc.querySelectorAll('[data-protea-page] main h1').length === 1, 'falta un H1 único');
+    }
+
+    async function checkAssets(doc) {
+      const art = ['hero-escritorio.webp', 'hero-movil.webp', 'viva-escritorio.webp'];
+      for (const file of art) {
+        const image = doc.createElement('img');
+        image.src = 'assets/preview/' + file;
+        await image.decode();
+        assert(image.naturalWidth > 0, 'fotograma inválido: ' + file);
+      }
+      const sheets = [...doc.querySelectorAll('link[href^="css/"]')];
+      assert(sheets.length === 5 && sheets.every(sheet => sheet.sheet.cssRules.length), 'hoja modular ausente');
+    }
+
+    async function checkBrineIsolation() {
+      const frame = await openShell(1440);
+      try {
+        const doc = frame.contentDocument;
+        const outside = doc.createElement('div');
+        outside.className = 'sqs-block';
+        outside.innerHTML = '<h1>Título de Brine</h1><p>Contenido del CMS</p><a href="#">Enlace del CMS</a>';
+        const host = doc.createElement('div');
+        host.className = 'sqs-block';
+        host.style.width = '768px';
+        const brine = doc.createElement('style');
+        brine.textContent = '.sqs-block h1 { color: rgb(112, 0, 112); font: 700 20px serif }'
+          + '.sqs-block a { color: rgb(112, 0, 112) }'
+          + '.sqs-block p { font: 400 13px serif }';
+        doc.head.append(brine);
+        doc.body.append(outside, host);
+        host.append(doc.querySelector('[data-protea-page]'));
+        const style = frame.contentWindow.getComputedStyle;
+        assert(style(outside.querySelector('h1')).color === 'rgb(112, 0, 112)', 'fuga de color al título del CMS');
+        assert(style(outside.querySelector('p')).fontFamily === 'serif', 'fuga de tipografía al CMS');
+        assert(style(outside.querySelector('a')).color === 'rgb(112, 0, 112)', 'fuga de estilo a enlace del CMS');
+        assert(style(host.querySelector('h1')).color === 'rgb(255, 255, 255)', 'el título de Protea hereda color de Brine');
+        assert(style(host.querySelector('.protea-hero-intro')).fontFamily.startsWith('Roboto'),
+          'el texto de Protea hereda tipografía de Brine');
+        assert(style(host.querySelector('.protea-button')).color === 'rgb(255, 255, 255)',
+          'el CTA de Protea hereda color de Brine');
+        checkLayout(frame, 768);
+      } finally {
+        frame.remove();
+      }
+    }
+
+    async function run() {
+      for (const width of widths) {
+        const frame = await openShell(width);
+        try {
+          const rail = checkLayout(frame, width);
+          if (width === 390) {
+            checkAnchors(frame.contentDocument);
+            await checkAssets(frame.contentDocument);
+          }
+          checks.push(`OK ${width} px · rail ${rail} px · retícula y desbordamiento`);
+        } catch (error) {
+          throw new Error(`${width} px: ${error.message}`);
+        } finally {
+          frame.remove();
+        }
+      }
+      checks.push('OK anclas, menú móvil, cinco hojas CSS y tres fotogramas');
+      await checkBrineIsolation();
+      checks.push('OK aislamiento Brine simulado · 768 px en viewport de 1440 px');
+      document.body.dataset.resultado = 'aprobado';
+    }
+
+    run().catch(error => {
+      checks.push('ERROR ' + error.message);
+      document.body.dataset.resultado = 'error';
+    }).finally(async () => {
+      document.getElementById('resultado').textContent = checks.join('\n');
+      await fetch('resultado', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({estado: document.body.dataset.resultado, checks})
+      });
+    });
+  </script>
+</body>
+</html>
