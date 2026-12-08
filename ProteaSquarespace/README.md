@@ -23,7 +23,7 @@
 
 ## Estructura propuesta
 
-- `src/`: componentes CSS/JS y gráficos propios (crear tras inventario y auditoría; aún no hay código de producción).
+- `src/`: shell HTML/CSS de revisión con tokens y retícula V4.1. El [sistema visual base](docs/09_DESIGN_SYSTEM.md) documenta su preview local, comparación con V4.1 y pruebas.
 - `releases/<versión>/`: activos inmutables por versión, cuando se establezca publicación mediante GitHub Pages.
 - `integrations/`: adaptadores necesarios para montar componentes en páginas existentes, sin reemplazar el motor del CMS.
 - `docs/ARQUITECTURA_Y_DESPLIEGUE.md`: flujo principal y dos modos de integración.

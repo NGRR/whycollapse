@@ -1,0 +1,46 @@
+[data-protea-page] {
+  container: protea / inline-size;
+  isolation: isolate;
+  color: var(--protea-white);
+  background: var(--protea-blue);
+  font: 400 16px/1.55 var(--protea-font-body);
+}
+
+[data-protea-page],
+[data-protea-page] *,
+[data-protea-page] *::before,
+[data-protea-page] *::after {
+  box-sizing: border-box;
+}
+
+[data-protea-page] .protea-frame {
+  --protea-anchor-offset: calc(var(--protea-mobile-bar) + 14px);
+  min-inline-size: 0;
+  position: relative;
+}
+
+[data-protea-page] .protea-reading,
+[data-protea-page] .protea-main {
+  min-inline-size: 0;
+}
+
+[data-protea-page] .protea-rail,
+[data-protea-page] .protea-marker {
+  display: none;
+}
+
+[data-protea-page] .protea-section-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: calc(var(--protea-content-max) + 2 * var(--protea-gutter));
+  margin-inline: auto;
+  padding-inline: var(--protea-gutter);
+}
+
+[data-protea-page] .protea-panel {
+  min-inline-size: 0;
+}
+
+[data-protea-page] :is(.protea-hero, .protea-section, .protea-card) {
+  scroll-margin-block-start: var(--protea-anchor-offset);
+}

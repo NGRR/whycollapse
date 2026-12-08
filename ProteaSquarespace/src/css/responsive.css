@@ -1,0 +1,131 @@
+/* Los límites se miden en el ancho disponible para Protea dentro de la página. */
+@container protea (min-width: 640px) {
+  [data-protea-page] .protea-hero {
+    align-content: center;
+    min-block-size: max(780px, 100svh);
+    padding: 78px 32px 50px;
+    text-align: start;
+  }
+
+  [data-protea-page] .protea-hero-art {
+    background:
+      linear-gradient(90deg, var(--protea-hero-night), rgb(2 8 38 / 96%) 23%, rgb(2 8 38 / 66%) 48%, transparent 85%),
+      url("../assets/preview/hero-escritorio.webp") 65% center / cover no-repeat;
+  }
+
+  [data-protea-page] .protea-hero-copy {
+    justify-items: start;
+    inline-size: min(52%, 650px);
+  }
+
+  [data-protea-page] .protea-hero-title {
+    font-size: clamp(36px, 5.1cqw, 54px);
+  }
+
+  [data-protea-page] .protea-hero-intro {
+    max-inline-size: 320px;
+    font-size: 16px;
+  }
+
+  [data-protea-page] .protea-button {
+    font-size: 12px;
+    letter-spacing: .12em;
+  }
+
+  [data-protea-page] .protea-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container protea (min-width: 960px) {
+  [data-protea-page] .protea-frame {
+    --protea-anchor-offset: 90px;
+    --protea-gutter: 40px;
+    --protea-section-inset: clamp(28px, 4cqw, 72px);
+    display: grid;
+    grid-template-columns: var(--protea-rail-width) minmax(0, 1fr);
+  }
+
+  [data-protea-page] .protea-rail,
+  [data-protea-page] .protea-marker {
+    display: block;
+  }
+
+  [data-protea-page] .protea-mobile-header {
+    display: none;
+  }
+
+  [data-protea-page] .protea-hero {
+    min-block-size: max(660px, 100svh);
+    margin-block-start: 0;
+    padding: 54px 30px 158px clamp(32px, 4.45cqw, 64px);
+  }
+
+  [data-protea-page] .protea-hero-art {
+    background:
+      linear-gradient(90deg, var(--protea-hero-night), rgb(2 8 38 / 96%) 27%, rgb(2 8 38 / 72%) 34%, transparent 48%),
+      url("../assets/preview/hero-escritorio.webp") center / cover no-repeat;
+  }
+
+  [data-protea-page] .protea-hero-copy {
+    inline-size: min(36cqw, 48%, 650px);
+  }
+
+  [data-protea-page] .protea-hero-title {
+    font-size: clamp(36px, 3.55cqw, 62px);
+    line-height: 1.02;
+  }
+
+  [data-protea-page] .protea-hero-intro {
+    max-inline-size: 435px;
+    font-size: 18px;
+  }
+
+  [data-protea-page] .protea-hero-quote {
+    position: absolute;
+    inset: auto 0 0;
+    display: block;
+    margin: 0;
+    border-block-start: 1px solid rgb(255 255 255 / 13%);
+    padding: 20px clamp(32px, 8cqw, 140px);
+    color: var(--protea-hero-muted);
+    background: rgb(2 8 38 / 64%);
+    font: italic 400 18px/1.45 var(--protea-font-accent);
+    text-align: end;
+  }
+
+  [data-protea-page] .protea-button {
+    min-block-size: 64px;
+    padding-inline: 30px;
+  }
+
+  [data-protea-page] .protea-section {
+    padding-block: clamp(42px, 5cqw, 70px) clamp(50px, 6cqw, 84px);
+  }
+
+  [data-protea-page] .protea-section-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: relative;
+  }
+
+  [data-protea-page] .protea-marker {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 1;
+  }
+
+  [data-protea-page] .protea-panel {
+    grid-column: 2 / 6;
+    grid-row: 1;
+    padding-block: clamp(22px, 2.8cqw, 36px) clamp(35px, 4.8cqw, 60px);
+  }
+
+  [data-protea-page] #colapso .protea-section-grid::before {
+    grid-column: 1;
+    grid-row: 1;
+    min-block-size: min(83svh, 760px);
+    background: url("../assets/preview/viva-escritorio.webp") 22% top / auto min(83svh, 760px) no-repeat;
+    pointer-events: none;
+    content: "";
+  }
+}

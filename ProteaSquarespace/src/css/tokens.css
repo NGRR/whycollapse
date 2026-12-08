@@ -1,0 +1,26 @@
+[data-protea-page] {
+  /* V4.1: protea.css, protea-live.css, v4.css, v4-ui.css. */
+  --protea-ink: #071226;
+  --protea-night: #001133;
+  --protea-hero-night: #020826;
+  --protea-blue: #0759f4;
+  --protea-blue-deep: #002a86;
+  --protea-blue-bright: #0786f8;
+  --protea-orange: #ff5a00;
+  --protea-ice: #dcecff;
+  --protea-white: #fff;
+  --protea-line: rgb(255 255 255 / 22%);
+  --protea-ink-line: rgb(7 18 38 / 13%);
+  --protea-hero-muted: rgb(255 255 255 / 78%);
+  --protea-body-muted: rgb(255 255 255 / 82%);
+  --protea-panel-background: linear-gradient(90deg, rgb(0 31 111 / 14%), rgb(0 31 111 / 45%) 50%, rgb(0 17 51 / 45%));
+
+  --protea-font-title: Montserrat, system-ui, sans-serif;
+  --protea-font-body: Roboto, system-ui, sans-serif;
+  --protea-font-accent: Georgia, serif;
+  --protea-rail-width: 132px;
+  --protea-content-max: 1440px;
+  --protea-mobile-bar: 66px;
+  --protea-gutter: 24px;
+  --protea-section-inset: 14px;
+}
