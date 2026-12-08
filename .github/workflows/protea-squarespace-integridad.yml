@@ -1,0 +1,72 @@
+name: ProteaSquarespace · Integridad
+
+on:
+  pull_request:
+    paths:
+      - 'ProteaSquarespace/**'
+      - 'protea_vivo/v4.1/**'
+      - 'protea_vivo/v4.2/**'
+      - '.github/workflows/protea-squarespace-integridad.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Integridad, sintaxis JS y pruebas negativas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Obtener el código y el historial de referencia
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Preparar Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Confirmar V4.1 y V4.2 intactas respecto a la base del PR
+        id: protected
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git diff --exit-code --name-status "$PR_BASE_SHA" HEAD -- protea_vivo/v4.1 protea_vivo/v4.2
+
+      - name: Verificar la integridad de la referencia y el respaldo Git
+        id: integrity
+        run: python3 ProteaSquarespace/tests/verificar_integridad.py
+
+      - name: Comprobar sintaxis JavaScript
+        id: javascript
+        run: python3 -B ProteaSquarespace/tests/verificar_sintaxis_js.py
+
+      - name: Probar el rechazo de entradas inválidas
+        id: negative
+        run: python3 -B -m unittest discover -s ProteaSquarespace/tests -v
+
+      - name: Resumir los controles del PR
+        if: ${{ always() }}
+        env:
+          PROTECTED_RESULT: ${{ steps.protected.outcome }}
+          INTEGRITY_RESULT: ${{ steps.integrity.outcome }}
+          JS_RESULT: ${{ steps.javascript.outcome }}
+          NEGATIVE_RESULT: ${{ steps.negative.outcome }}
+        run: |
+          {
+            echo '## Controles de ProteaSquarespace'
+            echo
+            echo '| Control | Resultado |'
+            echo '| --- | --- |'
+            echo "| V4.1 y V4.2 frente a la base del PR | $PROTECTED_RESULT |"
+            echo "| Integridad de la referencia y el respaldo Git | $INTEGRITY_RESULT |"
+            echo "| Sintaxis JavaScript | $JS_RESULT |"
+            echo "| Pruebas negativas con datos sintéticos | $NEGATIVE_RESULT |"
+          } >> "$GITHUB_STEP_SUMMARY"
