@@ -1,0 +1,54 @@
+{
+  "chrome": "159.0.8154.107",
+  "fixture": true,
+  "earlyHidden": true,
+  "errors": [],
+  "views": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "green": [],
+      "duplicates": [],
+      "missing": [],
+      "logos": 71,
+      "team": 6,
+      "footer": 535,
+      "buttons": "rgb(255, 90, 0)"
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "green": [],
+      "duplicates": [],
+      "missing": [],
+      "logos": 71,
+      "team": 6,
+      "footer": 1005,
+      "buttons": "rgb(255, 90, 0)"
+    },
+    {
+      "width": 844,
+      "scrollWidth": 844,
+      "green": [],
+      "duplicates": [],
+      "missing": [],
+      "logos": 71,
+      "team": 6,
+      "footer": 933,
+      "buttons": "rgb(255, 90, 0)"
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "green": [],
+      "duplicates": [],
+      "missing": [],
+      "logos": 71,
+      "team": 6,
+      "footer": 933,
+      "buttons": "rgb(255, 90, 0)"
+    }
+  ],
+  "decoded": 83,
+  "simulatedSubmit": true
+}

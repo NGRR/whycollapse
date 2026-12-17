@@ -1,0 +1,63 @@
+<style>
+body#collection-6b233cc20fc7fb66446dc970{margin-top:0!important}
+#collection-6b233cc20fc7fb66446dc970 :is(.Mobile,.Header,.Footer){display:none!important}
+html.pv41-start #collection-6b233cc20fc7fb66446dc970:not(.sqs-edit-mode-active){background:#020826!important}
+html.pv41-start #collection-6b233cc20fc7fb66446dc970:not(.sqs-edit-mode-active) .Site{visibility:hidden!important}
+html.pv41-start #collection-6b233cc20fc7fb66446dc970:not(.sqs-edit-mode-active)::before{position:fixed;inset:0;background:#020826;content:"";z-index:99999;pointer-events:none}
+#collection-6b233cc20fc7fb66446dc970 [data-protea-host] [data-pv-compact] :is(.form-item,.form-button-wrapper,input:not([type=hidden]),textarea,button[type=submit]){display:none!important}
+</style>
+<script>
+if(location.pathname.replace(/\/$/,'')==='/protea-v41-migracion-review'){
+ document.documentElement.classList.add('pv41-start');
+ setTimeout(()=>document.documentElement.classList.remove('pv41-start'),20000);
+}
+</script>
+<script>
+(()=>{
+ const page='#collection-6b233cc20fc7fb66446dc970';
+ const seen=new WeakSet();
+ function bind(){
+  const host=document.querySelector(page+' [data-protea-host]');
+  const root=host?.shadowRoot;
+  if(!root||seen.has(root))return;
+  seen.add(root);
+  function mount(){
+   const slots=root.querySelectorAll('slot[name="contacto-final"]');
+   const form=root.querySelector('.v3-guided-contact');
+   if(!form||slots.length!==2||!slots[1].hidden)return;
+   const [active,placeholder]=slots;
+   active.hidden=true;
+   active.before(...active.childNodes);
+   placeholder.replaceWith(active);
+   const status=form.querySelector('.contact-status');
+   const send=form.querySelector('button[type=submit]');
+   const native=host.querySelector('.sqs-block-form');
+   if(!native)return;
+   const confirmation=new MutationObserver(()=>{
+    const done=native.querySelector('.form-submission-text,.form-submission-html');
+    if(!native.querySelector('form.react-form-contents--submitted')||!done?.getClientRects().length)return;
+    confirmation.disconnect();
+    status.textContent='';
+    form.hidden=true;
+    form.style.setProperty('display','none','important');
+   });
+   confirmation.observe(native,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
+   new MutationObserver(()=>{
+    if(!active.hidden&&send.hidden&&!native.hasAttribute('data-pv-compact')){
+     active.hidden=true;
+     send.hidden=false;
+     send.disabled=false;
+     status.textContent='No se pudo confirmar el envío. Revisa tus datos e inténtalo de nuevo.';
+    }
+   }).observe(active,{attributes:true,attributeFilter:['hidden']});
+  }
+  new MutationObserver(mount).observe(root,{childList:true});
+  mount();
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  new MutationObserver(bind).observe(document.body,{childList:true,subtree:true});
+  bind();
+ },{once:true});
+})();
+</script>
+<script defer src="/s/protea41-home-r6.js" onerror="document.documentElement.classList.remove('pv41-start')"></script>
