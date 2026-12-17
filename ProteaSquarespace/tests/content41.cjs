@@ -1,7 +1,8 @@
 // Offline Chrome fixture. No Squarespace requests.
 const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict');
-const dir='ProteaSquarespace/tests/evidence-41/r4/',id='6b233cc20fc7fb66446dc970';
-const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0}</style>'+fs.readFileSync('dist41/review-r4.html','utf8')+
+const version=process.argv[2]||'r4';
+const dir='ProteaSquarespace/tests/evidence-41/'+version+'/',id='6b233cc20fc7fb66446dc970';
+const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0}</style>'+fs.readFileSync('dist41/review-'+version+'.html','utf8')+
 '<body id="collection-'+id+'"><div class="Site"><header class="Header">plantilla</header><main class="sqs-layout" id="page-'+id+'"><div class="sqs-row"><div class="sqs-block-form" id="block-yui_3_17_2_1_1797471675121_1704"><form onsubmit="event.preventDefault();this.dataset.sent=1"><input type="text" id="fname-field" required><input type="text" id="lname-field" required><input type="email" required><input type="text" id="subject" required><textarea required></textarea><button type="submit">nativo</button></form></div></div></main><footer class="Footer">footer</footer></div></body></html>';
 (async()=>{
 fs.mkdirSync(dir,{recursive:true});
