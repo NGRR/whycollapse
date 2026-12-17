@@ -1,0 +1,19 @@
+:host { display:block; width:100%; min-width:0; isolation:isolate }
+.pv-html { font-size:16px; line-height:1.5; text-align:left; text-transform:none; letter-spacing:normal; font-style:normal; font-weight:400 }
+.pv-body { margin:0; overflow-x:clip!important }
+.pv-body .protea-viva-background, .pv-body canvas, .pv-body .v3-preloader, .pv-body .living-stem { pointer-events:none!important }
+.pv-body .v3-body-section { min-height:100vh }
+.reserve { min-height:75vh; min-height:75svh }
+.pv-body .consolidation-footer { height:1px; margin:0; padding:0 }
+#mobile-menu { inset:0; z-index:100000; width:100% }
+#mobile-menu:not([hidden]) { display:block }
+#mobile-menu[hidden], .v41-mobile-sub[hidden] { display:none!important }
+#mobile-menu.uk-open > .uk-offcanvas-bar { left:auto; right:0 }
+#mobile-menu .uk-offcanvas-close { border:0; background:transparent; color:white; cursor:pointer }
+@media (prefers-reduced-motion:reduce){
+ .pv-body *, .pv-body *::before, .pv-body *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+}
+#actualidad .v4-info-card { display:block; text-decoration:none; overflow-wrap:anywhere }
+#actualidad .v4-info-card time { display:block; font:600 11px/1.5 PV41Montserrat,sans-serif; letter-spacing:.1em; text-transform:uppercase; margin-bottom:16px }
+#actualidad .v4-info-card:hover, #actualidad .v4-info-card:focus-visible {outline:2px solid var(--protea-orange);outline-offset:2px}
+#actualidad .protea-button-primary {margin-top:2rem}

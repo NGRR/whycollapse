@@ -1,0 +1,38 @@
+{
+  "revision": "160041c336d3dfc87b9de2815d261f3b8b070e25",
+  "blobs": {
+    "protea_vivo/v4.1/index.html": "31f0794e0583589b72d1a7bb5fe0ca4509a3a043",
+    "protea_vivo/v4.1/assets/js/protea.js": "1d3413cff615380aeeb66a0b6eeec6e183ab9878",
+    "protea_vivo/v4.1/assets/js/protea-viva-background.js": "336fb0526d1f3badd6fd58cd3368de4cc4a2c713",
+    "protea_vivo/v4.1/v4-loader.js": "d44291f4049a877b4aecbe45f2559bd64a68269a",
+    "protea_vivo/v4.1/v4.js": "870306e9f87cf77da1c23bc0e6e4b266b61ed807",
+    "protea_vivo/v4.1/assets/css/protea.css": "d11ee2af269585c4062be47d863fdee517589c96",
+    "protea_vivo/v4.1/assets/css/protea-live.css": "fca1e8922149c639880f47021cf2a4258adb847f",
+    "protea_vivo/v4.1/assets/css/protea-consolidacion.css": "4c6775b2755b3d190e4d5b6f7ab0fd51fa542b84",
+    "protea_vivo/v4.1/v4.css": "9da67f2c349c2cd4b67fb01b340a45a34e7ec65c",
+    "protea_vivo/v4.1/v4-ui.css": "0217e2365ac3fa8976fa536f1ee864c009a2cb75",
+    "protea_vivo/v4.1/v41.css": "3e49961ea9946aab9fe83b19e679def7f2a0418e",
+    "protea_vivo/v4.1/components/hero/assets/bg_far.png": "c7e4eeb7b0c0e220d467d84f4f974854c8928a7b",
+    "protea_vivo/v4.1/components/hero/assets/bg_mid.png": "d8a05d8df799d82f53f0d7d48729db9a464e5aac",
+    "protea_vivo/v4.1/components/hero/assets/base_sharp.png": "42ecf1fc6b9ee8af8d2ea34fdc5a9996424fb74f",
+    "protea_vivo/v4.1/components/hero/assets/glow_far.png": "ad2f8b2e483dbd2639f20396c1e3f4ccc7f8117b",
+    "protea_vivo/v4.1/components/hero/assets/glow_mid.png": "30154b53f2455c83fc2338d315021395b837cc01",
+    "protea_vivo/v4.1/components/hero/assets/network_far.png": "88609fa9f32a28843193ff16ba73c1eaf09012dd",
+    "protea_vivo/v4.1/components/hero/assets/network_mid.png": "a975ec459478e349a8250f4386ddebd727132cba",
+    "protea_vivo/v4.1/components/hero/assets/network_near.png": "69a409f6ef509e77b4fc29694cf8cb554cb28b0f",
+    "protea_vivo/v4.1/assets/img/protea-viva/stage-03-bud.webp": "66326160bec4120197ac3440ac7df46930871db8",
+    "protea_vivo/v4.1/assets/img/protea-viva/stage-05-petals.webp": "5955eb0b03b5a3f88f34accf6812f60025434851",
+    "protea_vivo/v4.1/assets/img/protea-viva/stage-07-bloom.webp": "22d1e78a859edffc59261f919e2fdccbf593ffb9",
+    "protea_vivo/v4.1/assets/img/protea-viva/final-frame.webp": "755a30d371d048e352e0daeb77e644c2838eac3b",
+    "ProteaSquarespace/docs/WORK_ESTADO.md": "a4b2440ebf80b706ac5348c4bb9981bf0f9b2138",
+    "ProteaSquarespace/backups/2026-12-07-pre-migracion/css/core.css": "e0690f5955d7b97b6d821d503e7c45e5ad0c03fe",
+    "ui.css": "903223b48bacbd0c21d63c79026650e6568c4fdb",
+    "roboto.ttf": "5522a368d9072fd88c299916e61fcff369949061",
+    "montserrat.ttf": "c97aca18592834d8706549c279cb8d5ac5d85f69"
+  },
+  "external": {
+    "ui.css": "uikit/uikit v3.21.16 dist/css/uikit.min.css",
+    "roboto.ttf": "google/fonts ofl/roboto/Roboto[wdth,wght].ttf (QA)",
+    "montserrat.ttf": "google/fonts ofl/montserrat/Montserrat[wght].ttf (QA)"
+  }
+}
