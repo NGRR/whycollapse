@@ -1,0 +1,17 @@
+<style>
+body#collection-6b233cc20fc7fb66446dc970{margin-top:0!important}
+#collection-6b233cc20fc7fb66446dc970 :is(.Mobile,.Header,.Footer){display:none!important}
+html.pv41-start #collection-6b233cc20fc7fb66446dc970:not(.sqs-edit-mode-active){background:#020826!important}
+html.pv41-start #collection-6b233cc20fc7fb66446dc970:not(.sqs-edit-mode-active) .Site{visibility:hidden!important}
+html.pv41-start #collection-6b233cc20fc7fb66446dc970:not(.sqs-edit-mode-active)::before{position:fixed;inset:0;background:#020826;content:"";z-index:99999;pointer-events:none}
+#collection-6b233cc20fc7fb66446dc970 [data-protea-host] [data-pv-compact] :is(.form-item,.form-button-wrapper,input:not([type=hidden]),textarea,button[type=submit]){display:none!important}
+</style>
+<script>
+if(location.pathname.replace(/\/$/,'')==='/protea-v41-migracion-review'){
+ document.documentElement.classList.add('pv41-start');
+ setTimeout(()=>document.documentElement.classList.remove('pv41-start'),20000);
+}
+</script>
+<script defer src="/s/protea41-home-r4.js" onerror="document.documentElement.classList.remove('pv41-start')"></script>
+<script async id="pv41-equipo" src="/s/protea41-equipo-r4.js"></script>
+<script async id="pv41-editorial" src="/s/protea41-editorial-r4.js"></script>

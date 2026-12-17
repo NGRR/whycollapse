@@ -1,0 +1,12 @@
+.pv-body .consolidation-footer{height:auto}
+.pv-body [hidden],.pv-body .uk-slideshow-items>li[hidden]{display:none!important}
+.pv-body .uk-slideshow-items>li.uk-active{display:block;visibility:visible;opacity:1}
+.pv-body .uk-icon svg{vertical-align:middle}
+.pv-body :is(input,textarea,button,select){accent-color:#0066ff;font-family:inherit}
+.pv-body .v3-guided-contact :is(input,textarea){caret-color:#ff5a00}
+.pv-body .v3-guided-contact :is(input,textarea):focus-visible{outline:2px solid #0066ff;outline-offset:2px}
+.pv-body #actualidad .pv-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:0 0 1.4rem}
+.pv-body #actualidad .v4-info-card time{color:#b8d7ff}
+.pv-body .v41-client-tabs a,.pv-body .v41-client-arrow{cursor:pointer}
+.pv-body .v41-client-logo-card img{object-fit:contain}
+.pv-body .v3-guided-contact .contact-review dd{overflow-wrap:anywhere}
