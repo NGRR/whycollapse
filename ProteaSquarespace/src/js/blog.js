@@ -1,7 +1,7 @@
 // Read the public listing in editorial order. Only text and local article paths are projected.
 export async function blog({root,signal}) {
   const grid = root.querySelector('#actualidad .v41-current-categories');
-  const response = await fetch('/blog',{signal,credentials:'omit'});
+  const response = await fetch('/blog',{signal,credentials:'omit',cache:'no-cache'});
   if (!response.ok) throw Error('Blog '+response.status);
   const template = document.createElement('template');
   template.innerHTML = await response.text();

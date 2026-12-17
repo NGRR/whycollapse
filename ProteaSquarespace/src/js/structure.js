@@ -83,7 +83,10 @@ export const markup = `  <div class="protea-shell">
         <div class="uk-container uk-container-large"><div class="consolidation-grid">
           <div class="v3-quarter-marker" aria-hidden="true"><span>07</span><i></i><small>PERCEIVE / ADAPT</small></div>
           <div class="consolidation-content v3-content">
-<header class="v3-section-head"><p class="section-kicker">07 · Conversemos</p></header><slot name="contacto-final"></slot>
+              <div class="v3-contact-card contact-anchor">
+                <p class="section-kicker">Contacto Protea</p>
+                <h2>¿En qué desafío necesitas avanzar?</h2>
+                <p class="lead-copy">Descríbenos brevemente el contexto y veremos cómo podemos ayudarte.</p><slot name="contacto-final"></slot></div>
 </div></div></div></section>
 <footer class="consolidation-footer"></footer>    </main>
   </div>

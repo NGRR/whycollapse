@@ -118,9 +118,9 @@ function menu(ctx) {
 function project(ctx, node, host) {
   const layout = node.closest('.sqs-layout');
   if (!layout) return;
-  for (const tag of layout.querySelectorAll('[data-protea-slot]')) {
+  for (const tag of layout.querySelectorAll('[data-protea-slot], #block-yui_3_17_2_1_1797471675121_1704.sqs-block-form')) {
     const row = tag.closest('.sqs-row');
-    const name = tag.dataset.proteaSlot;
+    const name = tag.dataset.proteaSlot || 'contacto-final';
     if (!row || row.contains(node) || row.parentElement !== layout ||
         ![...ctx.root.querySelectorAll('slot')].some(slot => slot.name === name)) continue;
     const pin = document.createComment('Protea ' + name);
@@ -174,6 +174,11 @@ function mount(node) {
     if (page) {
       const style=document.createElement('style');
       style.textContent=`
+        body#collection-6b233cc20fc7fb66446dc970:has([data-protea-host]){margin:0!important;padding:0!important}
+        #collection-6b233cc20fc7fb66446dc970 [data-protea-host] .form-block {font:400 16px/1.5 PV41Roboto,sans-serif;color:white}
+        #collection-6b233cc20fc7fb66446dc970 [data-protea-host] .form-block :is(label,legend,.title,.description,.caption-text,.required,span){color:white!important;font-family:PV41Roboto,sans-serif!important}
+        #collection-6b233cc20fc7fb66446dc970 [data-protea-host] .form-block :is(input:not([type=submit]),textarea){color:white!important;background:rgba(0,17,51,.45)!important;border:1px solid rgba(255,255,255,.55)!important}
+        #collection-6b233cc20fc7fb66446dc970 [data-protea-host] .form-block button[type=submit]{background:#0066ff!important;color:white!important;border-radius:999px!important;font-family:PV41Montserrat,sans-serif!important}
         #collection-6b233cc20fc7fb66446dc970:has([data-protea-host]) :is(.Mobile,.Header,.Footer){display:none!important}
         #collection-6b233cc20fc7fb66446dc970:has([data-protea-host]) :is(.Main-content,.Site-inner,.Site,.Main--page){padding:0!important;margin:0!important;max-width:none!important;width:100%!important;transform:none!important}
       `;
