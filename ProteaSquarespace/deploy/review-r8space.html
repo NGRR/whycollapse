@@ -1,0 +1,86 @@
+<style>
+html:is(.pv41-start,.pv8-loading,.pv8-modal),html:is(.pv41-start,.pv8-loading,.pv8-modal) body#collection-6b233cc20fc7fb66446dc970{overflow:hidden!important;overscroll-behavior:none!important;scroll-behavior:auto!important}
+html:is(.pv41-start,.pv8-loading) body#collection-6b233cc20fc7fb66446dc970{touch-action:none!important}
+body#collection-6b233cc20fc7fb66446dc970{margin-top:0!important}
+#collection-6b233cc20fc7fb66446dc970 :is(.Mobile,.Header,.Footer){display:none!important}
+html.pv41-start #collection-6b233cc20fc7fb66446dc970:not(.sqs-edit-mode-active){background:#020826!important}
+html.pv41-start #collection-6b233cc20fc7fb66446dc970:not(.sqs-edit-mode-active) .Site{visibility:hidden!important}
+html.pv41-start #collection-6b233cc20fc7fb66446dc970:not(.sqs-edit-mode-active)::before{position:fixed;inset:0;background:#020826;content:"";z-index:99999;pointer-events:none}
+#collection-6b233cc20fc7fb66446dc970 [data-protea-host] [data-pv-compact] :is(.form-item,.form-button-wrapper,input:not([type=hidden]),textarea,button[type=submit]){display:none!important}
+</style>
+<script>
+if(location.pathname.replace(/\/$/,'')==='/protea-v41-migracion-review'){
+ document.documentElement.classList.add('pv41-start');
+ setTimeout(()=>document.documentElement.classList.remove('pv41-start'),20000);
+}
+</script>
+<script>
+(()=>{
+ const page='#collection-6b233cc20fc7fb66446dc970';
+ const seen=new WeakSet();
+ function bind(){
+  const host=document.querySelector(page+' [data-protea-host]');
+  const root=host?.shadowRoot;
+  if(!root||seen.has(root))return;
+  seen.add(root);
+  function mount(){
+   if(!root.querySelector('[data-review-spacing]')&&root.querySelector('#conferencias')){
+    const style=document.createElement('style');
+    style.dataset.reviewSpacing='';
+    style.textContent=`
+@media(max-width:959px){#observatorio .pv-hero8{display:none!important}#observatorio .hero-copy-panel{padding-top:110px!important}}
+@media(min-width:960px){#observatorio{height:auto!important;min-height:100svh!important;align-items:flex-start!important}#observatorio .hero-copy-panel{padding-top:calc(clamp(20px,4vh,48px) + 82px)!important;padding-bottom:80px!important;box-sizing:border-box!important}}
+.pv-body p a.v4-text-link{display:inline!important;margin:0!important;padding:0!important;border:0!important;min-height:0!important;line-height:inherit!important;vertical-align:baseline!important;white-space:normal!important;text-decoration:underline!important;text-underline-offset:.16em}
+.pv-body .pv-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px 28px;margin:22px 0 28px}
+.pv-body .pv-actions>a{margin:0!important;max-width:100%;white-space:normal;box-sizing:border-box}
+.pv-body .pv-actions>a.v4-text-link{padding:4px 0!important}
+.pv-body .contact-step-actions{gap:16px!important}
+@media(max-width:639px){.pv-body .pv-actions{flex-direction:column;align-items:flex-start;gap:18px}}
+`;
+    root.append(style);
+    for(const b of root.querySelectorAll('a:is(.uk-button,.v4-text-link)+a.v4-text-link')){
+     const a=b.previousElementSibling,group=document.createElement('div');
+     group.className='pv-actions';
+     if(a.nextSibling?.nodeType===3&&!a.nextSibling.textContent.trim())a.nextSibling.remove();
+     a.before(group);group.append(a,b);
+    }
+   }
+   const slots=root.querySelectorAll('slot[name="contacto-final"]');
+   const form=root.querySelector('.v3-guided-contact');
+   if(!form||slots.length!==2||!slots[1].hidden)return;
+   const [active,placeholder]=slots;
+   active.hidden=true;
+   active.before(...active.childNodes);
+   placeholder.replaceWith(active);
+   const status=form.querySelector('.contact-status');
+   const send=form.querySelector('button[type=submit]');
+   const native=host.querySelector('.sqs-block-form');
+   if(!native)return;
+   const confirmation=new MutationObserver(()=>{
+    const done=native.querySelector('.form-submission-text,.form-submission-html');
+    if(!native.querySelector('form.react-form-contents--submitted')||!done?.getClientRects().length)return;
+    confirmation.disconnect();
+    status.textContent='';
+    form.hidden=true;
+    form.style.setProperty('display','none','important');
+   });
+   confirmation.observe(native,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
+   new MutationObserver(()=>{
+    if(!active.hidden&&send.hidden&&!native.hasAttribute('data-pv-compact')){
+     active.hidden=true;
+     send.hidden=false;
+     send.disabled=false;
+     status.textContent='No se pudo confirmar el envío. Revisa tus datos e inténtalo de nuevo.';
+    }
+   }).observe(active,{attributes:true,attributeFilter:['hidden']});
+  }
+  new MutationObserver(mount).observe(root,{childList:true});
+  mount();
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  new MutationObserver(bind).observe(document.body,{childList:true,subtree:true});
+  bind();
+ },{once:true});
+})();
+</script>
+<script defer src="/s/protea41-home-r8.js" onerror="document.documentElement.classList.remove('pv41-start')"></script>
