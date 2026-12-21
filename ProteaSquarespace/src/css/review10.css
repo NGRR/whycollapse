@@ -1,4 +1,4 @@
-.pv-body .pv10-return{position:fixed;bottom:24px;left:calc(var(--edge) + 14px);z-index:1200;display:flex;align-items:center;padding:0 17px;height:44px;border:1px solid #ffffff66;border-left:3px solid #ff6200;border-radius:4px;color:white;background:#021947;font:600 14px PV41Montserrat,Arial,sans-serif;cursor:pointer;box-shadow:0 5px 20px #00154030}
+.pv-body .pv10-return{position:fixed;bottom:calc(24px + var(--notice,0px));left:calc(var(--edge) + 14px);z-index:1200;display:flex;align-items:center;padding:0 17px;height:44px;border:1px solid #ffffff66;border-left:3px solid #ff6200;border-radius:4px;color:white;background:#021947;font:600 14px PV41Montserrat,Arial,sans-serif;cursor:pointer;box-shadow:0 5px 20px #00154030}
 .pv-body .pv10-return[hidden],.pv-body:has(#mobile-menu.uk-open) .pv10-return{display:none!important}
 .pv-body .pv10-return:hover,.pv10-tools button:hover{background:#004dd6}
 .pv10-feed,.pv8-blog .pv8-grid.pv10-edition{display:block;min-width:0;margin:24px 0;color:white;font-family:PV41Montserrat,Arial,sans-serif}
@@ -27,5 +27,7 @@
 .pv8-blog .pv8-story p{font:400 clamp(17px,1.35vw,20px)/1.72 PV41Roboto,Arial,sans-serif;margin:0 0 1.2em}
 .pv8-blog .pv8-story blockquote{margin:28px 0;padding-left:22px;border-left:3px solid #ff6800}
 @media(max-width:1120px){.pv10-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:959px){.pv-body .pv10-return{left:12px;bottom:calc(14px + env(safe-area-inset-bottom))}.pv-body:has(:is(input,textarea,select):focus) .pv10-return{display:none}}
+@media(max-width:959px){.pv-body .pv10-return{left:12px;bottom:calc(14px + var(--notice,0px) + env(safe-area-inset-bottom))}.pv-body:has(:is(input,textarea,select):focus) .pv10-return{display:none}}
 @media(max-width:760px){.pv10-picks,.pv10-list{grid-template-columns:minmax(0,1fr);gap:12px}.pv-body .pv10-list a.pv10-card{display:grid;grid-template-columns:29% 1fr;align-items:center}.pv10-list .pv10-image{height:100%;aspect-ratio:auto}.pv10-copy{padding:12px}.pv10-tools button{padding:9px 12px}.pv-body .pv10-meta,.pv-body .pv10-meta time{font-size:11px}}
+
+.pv10-tools[hidden]{display:none!important}

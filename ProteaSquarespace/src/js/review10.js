@@ -7,8 +7,25 @@ function review10(root){
  root.append(style);
  const back=make('button','pv10-return','← Volver'),stack=[];
  back.type='button';back.hidden=true;q('.pv-body').append(back);
- const place=()=>back.style.setProperty('--edge',Math.round(rail.getBoundingClientRect().right)+'px');
+ let banner;
+ function place(){
+  const next=document.querySelector('.gdpr-cookie-banner.BOTTOM,.sqs-cookie-banner-v2.BOTTOM');
+  if(banner!==next){
+   if(banner)resize.unobserve(banner);
+   banner=next;
+   if(banner)resize.observe(banner);
+  }
+  const bounds=banner?.getBoundingClientRect();
+  const bottom=bounds?.height&&bounds.bottom>0?Math.max(0,innerHeight-bounds.top):0;
+  back.style.setProperty('--edge',Math.round(rail.getBoundingClientRect().right)+'px');
+  back.style.setProperty('--notice',Math.ceil(bottom)+'px');
+ }
  const resize=new ResizeObserver(place);resize.observe(rail);place();
+ const watcher=new MutationObserver(()=>{
+  if(!back.isConnected){watcher.disconnect();resize.disconnect();return}
+  if(!banner?.isConnected||!back.hidden)place();
+ });
+ watcher.observe(document.body,{childList:true,subtree:true});
  const targets=[...root.querySelectorAll('section[id],#equipo, .v3-content [id]')];
  function snapshot(){
   const y=scrollY;
@@ -18,7 +35,7 @@ function review10(root){
  }
  function sync(){
   const point=stack.at(-1);
-  back.hidden=!point;
+  back.hidden=!point;if(point)place();
   if(point)back.title=point.article?'Volver a la publicación':'Volver al punto de lectura';
  }
  let readerPoint=null;
@@ -101,7 +118,7 @@ function review10(root){
     grid.replaceChildren(...list.filter(x=>type==='Todo'||x.p.type===type).slice(0,limit).map(x=>x.a));
    };
   }
-  tools.firstChild.click();
+  tools.firstChild.click();if(tools.children.length<3)tools.hidden=true;
  }
  function paint(){
   if(!posts.length)return;

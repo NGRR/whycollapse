@@ -23,7 +23,7 @@ document.documentElement.classList.remove('pv41-start');
 navigation(ctx);
 """.replace('=HTML;', '='+json.dumps('<style>'+css+'</style><div class="pv-html"><div class="pv-body">'+markup+'</div></div>')+';')
 js+=r9[r9.index('function modal('):r9.index('const popup=')]+'blog8(ctx,modal);'
-fixture=read('deploy/review-r10.html')+'<body id="collection-6b233cc20fc7fb66446dc970"><div data-protea-host></div></body>'
+fixture=read('deploy/review-r10.html')+'<body id="collection-6b233cc20fc7fb66446dc970"><div class="gdpr-cookie-banner BOTTOM" style="position:fixed;bottom:0;width:100%;height:84px;z-index:99999"></div><div data-protea-host></div></body>'
 blog=''.join(f'<article class="BlogList-item {"category-noticias" if n%2 else ""} {"tag-destacado" if n==4 else ""}"><a class="BlogList-item-title" href="/blog/{n}">Publicación de prueba {n}</a><time datetime="2026-12-0{n}"></time><img data-src="/photo"></article>' for n in (1,3,6,2,7,4,5))
 def route(r):
  path=r.request.url.split('invalid')[-1]
@@ -50,11 +50,13 @@ with sync_playwright() as pw:
   start('#equipo');initial=y()
   jump('.rail-item[href="#actualidad"]');p.wait_for_timeout(180)
   assert abs(initial-y())>200
-  jump('.pv10-return');assert abs(initial-y())<=1
+  assert q('.pv10-return').evaluate('e=>e.getBoundingClientRect().bottom<innerHeight-84')
+  q('.pv10-return').click();assert abs(initial-y())<=1
   start('#iao a[href="#contacto-final"]');initial=y()
   jump('#iao a[href="#contacto-final"]');p.wait_for_timeout(180)
   assert abs(initial-y())>200
-  jump('.pv10-return');assert abs(initial-y())<=1
+  assert q('.pv10-return').evaluate('e=>e.getBoundingClientRect().bottom<innerHeight-84')
+  q('.pv10-return').click();assert abs(initial-y())<=1
   start('.pv10-feed')
   q('.pv10-tools button:nth-child(2)').click()
   assert p.locator('.pv10-feed a').count()==4
