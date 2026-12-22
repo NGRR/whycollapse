@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 from collections import Counter
@@ -37,6 +38,13 @@ VIVA_TEXTURES = {
 }
 XML_SHA256 = "a47afb305234a92df41334b60f001042c186c02b551f95af8608d255e5d84fb2"
 ZIP_SHA256 = "17592ed90841e075bba12944e071e5b7aa2d4c50da0abf5900ddc57f3b02ea05"
+RECOVERY_FILES = (
+    "css/core.css",
+    "blog/articulos-texto.json",
+    "paginas/paginas-texto.json",
+    "recursos/adjuntos-exportados.csv",
+    "recursos/integridad-cdn.csv",
+)
 CSS_URL = re.compile(r"""url\(\s*(['"]?)([^'")]+)\1\s*\)""")
 
 
@@ -156,29 +164,81 @@ def sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def check_archive(path, files, errors):
-    if sha256(path) != ZIP_SHA256:
-        errors.append("El SHA-256 del ZIP difiere del respaldo verificado por Work.")
-        return
-    with ZipFile(path) as archive:
-        members = {}
-        for entry in archive.infolist():
-            if not entry.is_dir():
-                members.setdefault(PurePosixPath(entry.filename).name, []).append(entry)
-        for row in files.values():
-            matches = members.get(row["archivo"], [])
-            if len(matches) != 1 or matches[0].file_size != int(row["bytes"]):
-                errors.append(f"Adjunto ausente, duplicado o de tamaño distinto: {row['archivo']}")
-                continue
-            with archive.open(matches[0]) as stream:
-                if hashlib.file_digest(stream, "sha256").hexdigest() != row["sha256"].lower():
-                    errors.append(f"SHA-256 distinto para el adjunto {row['archivo']}.")
+def check_members(archive, files, errors, output):
+    members = {}
+    for entry in archive.infolist():
+        if not entry.is_dir():
+            members.setdefault(PurePosixPath(entry.filename).name, []).append(entry)
+    for row in files.values():
+        name = row["archivo"]
+        matches = members.get(name, [])
+        if len(matches) != 1 or matches[0].file_size != int(row["bytes"]):
+            errors.append(f"Adjunto ausente, duplicado o de tamaño distinto: {name}")
+            continue
+        with archive.open(matches[0]) as stream:
+            if output is None:
+                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            else:
+                # El nombre validado del CSV fija el destino, sin usar la ruta interna del ZIP.
+                target = output / name
+                with target.open("xb") as restored:
+                    shutil.copyfileobj(stream, restored)
+                digest = sha256(target)
+        if digest != row["sha256"].lower():
+            errors.append(f"SHA-256 distinto para el adjunto {name}.")
+
+
+def check_archive(path, files, errors, output=None):
+    with path.open("rb") as source:
+        if hashlib.file_digest(source, "sha256").hexdigest() != ZIP_SHA256:
+            errors.append("El SHA-256 del ZIP difiere del respaldo verificado por Work.")
+            return
+        source.seek(0)
+        with ZipFile(source) as archive:
+            check_members(archive, files, errors, output)
+
+
+def check_originals(xml, bundle, files, errors, output=None):
+    if xml is not None:
+        checked = xml
+        if output is not None:
+            checked = output / "blog" / "exportacion-original.xml"
+            shutil.copyfile(xml, checked)
+        if sha256(checked) != XML_SHA256:
+            errors.append("El SHA-256 del XML difiere de la exportación original registrada.")
+    if bundle is not None:
+        media = None
+        if output is not None:
+            media = output / "recursos" / "adjuntos"
+            media.mkdir()
+        check_archive(bundle, files, errors, media)
+
+
+def recover_offline(output, xml, bundle, files, errors):
+    """Materializa los archivos recuperables en una carpeta nueva de acceso local."""
+    output.mkdir(mode=0o700)
+    complete = False
+    try:
+        for name in RECOVERY_FILES:
+            source = BACKUP / name
+            restored = output / name
+            restored.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, restored)
+            if sha256(restored) != sha256(source):
+                errors.append(f"SHA-256 distinto al recuperar {name}.")
+        check_originals(xml, bundle, files, errors, output)
+        complete = not errors
+    finally:
+        if not complete:
+            shutil.rmtree(output)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--xml", type=Path, help="XML original de Work, opcional.")
     parser.add_argument("--zip-adjuntos", type=Path, help="ZIP original de Work, opcional.")
+    parser.add_argument("--recuperar-en", type=Path,
+                        help="Materializa el respaldo comprobado en un directorio nuevo.")
     args = parser.parse_args()
     errors = []
 
@@ -191,10 +251,10 @@ def main():
             errors.append(f"Versiones protegidas con diferencias frente a {BASE}:\n{changed}{untracked}".rstrip())
         check_source(errors)
         files = check_backup(errors)
-        if args.xml is not None and sha256(args.xml) != XML_SHA256:
-            errors.append("El SHA-256 del XML difiere de la exportación original registrada.")
-        if args.zip_adjuntos is not None:
-            check_archive(args.zip_adjuntos, files, errors)
+        if args.recuperar_en is None:
+            check_originals(args.xml, args.zip_adjuntos, files, errors)
+        elif not errors:
+            recover_offline(args.recuperar_en, args.xml, args.zip_adjuntos, files, errors)
     except (OSError, ValueError, TypeError, KeyError, BadZipFile, subprocess.CalledProcessError) as error:
         errors.append(str(error))
 
@@ -208,6 +268,8 @@ def main():
     print("XML original: SHA-256 verificado." if args.xml else "XML original: omitido sin --xml.")
     print("ZIP original: SHA-256 y adjuntos verificados." if args.zip_adjuntos
           else "ZIP original: omitido sin --zip-adjuntos.")
+    if args.recuperar_en is not None:
+        print(f"OK: archivos recuperados offline en {args.recuperar_en}. CMS sin intervención.")
     return 0
 
 
