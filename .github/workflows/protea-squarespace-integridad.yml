@@ -52,6 +52,10 @@ jobs:
         id: negative
         run: python3 -B -m unittest discover -s ProteaSquarespace/tests -v
 
+      - name: Probar retícula responsive y aislamiento del shell
+        id: responsive
+        run: python3 -B ProteaSquarespace/tests/verificar_sistema_visual.py
+
       - name: Resumir los controles del PR
         if: ${{ always() }}
         env:
@@ -59,6 +63,7 @@ jobs:
           INTEGRITY_RESULT: ${{ steps.integrity.outcome }}
           JS_RESULT: ${{ steps.javascript.outcome }}
           NEGATIVE_RESULT: ${{ steps.negative.outcome }}
+          RESPONSIVE_RESULT: ${{ steps.responsive.outcome }}
         run: |
           {
             echo '## Controles de ProteaSquarespace'
@@ -69,4 +74,5 @@ jobs:
             echo "| Integridad de la referencia y el respaldo Git | $INTEGRITY_RESULT |"
             echo "| Sintaxis JavaScript | $JS_RESULT |"
             echo "| Pruebas negativas con datos sintéticos | $NEGATIVE_RESULT |"
+            echo "| Retícula responsive y aislamiento del shell | $RESPONSIVE_RESULT |"
           } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,103 @@
+[data-protea-page] .protea-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  min-block-size: max(780px, 112svh);
+  margin-block-start: calc(-1 * var(--protea-mobile-bar));
+  padding: clamp(108px, 16.6svh, 156px) 24px 80px;
+  color: var(--protea-white);
+  background: var(--protea-hero-night);
+  text-align: center;
+}
+
+[data-protea-page] .protea-hero-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--protea-hero-night), rgb(2 8 38 / 95%) 18%, rgb(2 8 38 / 77%) 35%, transparent 64%),
+    url("../assets/preview/hero-movil.webp") center bottom / cover no-repeat;
+}
+
+[data-protea-page] .protea-hero-copy {
+  display: grid;
+  justify-items: center;
+  max-inline-size: 650px;
+  min-inline-size: 0;
+}
+
+[data-protea-page] .protea-hero-title {
+  margin: 18px 0 16px;
+  color: var(--protea-white);
+  font: 500 clamp(34px, 8.5cqw, 40px)/.98 var(--protea-font-title);
+  letter-spacing: -.055em;
+}
+
+[data-protea-page] .protea-hero-title span,
+[data-protea-page] .protea-hero-title em {
+  display: block;
+}
+
+[data-protea-page] .protea-hero-title em {
+  margin-block-start: 12px;
+  color: var(--protea-blue-bright);
+  font: italic 400 .84em/1 var(--protea-font-accent);
+  letter-spacing: -.04em;
+}
+
+[data-protea-page] .protea-hero-intro {
+  max-inline-size: 276px;
+  margin: 0 0 clamp(24px, 7svh, 60px);
+  color: var(--protea-hero-muted);
+  font: 400 15px/1.58 var(--protea-font-body);
+}
+
+[data-protea-page] .protea-hero-quote {
+  display: none;
+}
+
+[data-protea-page] .protea-section {
+  padding-block: 40px 52px;
+  border-block-end: 1px solid rgb(255 255 255 / 12%);
+}
+
+[data-protea-page] .protea-panel {
+  padding: 24px var(--protea-section-inset) 36px;
+  background: var(--protea-panel-background);
+}
+
+[data-protea-page] .protea-heading {
+  margin: 24px 0 26px;
+  color: var(--protea-white);
+  font: 500 clamp(34px, 4.8cqw, 67px)/1.08 var(--protea-font-title);
+  letter-spacing: -.047em;
+  overflow-wrap: break-word;
+}
+
+[data-protea-page] .protea-lead,
+[data-protea-page] .protea-text {
+  max-inline-size: 680px;
+  margin: 0 0 24px;
+  color: var(--protea-body-muted);
+  font: 400 19px/1.66 var(--protea-font-body);
+}
+
+[data-protea-page] .protea-text {
+  font-size: 16px;
+}
+
+[data-protea-page] .protea-panel-subsection {
+  margin-block-start: clamp(52px, 7.4cqw, 108px);
+  border-block-start: 1px solid var(--protea-line);
+  padding-block-start: clamp(46px, 6cqw, 88px);
+}
+
+[data-protea-page] .protea-panel-subsection h3 {
+  font-size: clamp(30px, 3.7cqw, 54px);
+}
+
+[data-protea-page] .protea-footer {
+  padding: 36px max(24px, 4cqw);
+  background: var(--protea-night);
+}
